@@ -1,0 +1,1387 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Violet — The Giantess Codex</title>
+<style>
+:root {
+  --bg: #06000f;
+  --bg2: #0e0020;
+  --bg3: #180035;
+  --card: #120028;
+  --border: #3a1060;
+  --accent: #9b30ff;
+  --accent2: #c060ff;
+  --accent3: #e090ff;
+  --gold: #d4a8ff;
+  --text: #eedeff;
+  --muted: #7a6090;
+  --tier-s: #ff3355;
+  --tier-a: #ff7700;
+  --tier-b: #ffcc00;
+  --tier-c: #33dd66;
+  --tier-d: #44aaff;
+  --tier-e: #aaaacc;
+}
+* { margin: 0; padding: 0; box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body {
+  font-family: 'Segoe UI', system-ui, sans-serif;
+  background: var(--bg);
+  color: var(--text);
+  min-height: 100vh;
+  overflow-x: hidden;
+}
+
+/* ── BACKGROUND STARS ─────────────────────────────── */
+body::before {
+  content: '';
+  position: fixed; inset: 0;
+  background-image:
+    radial-gradient(1px 1px at 10% 15%, #fff4 0%, transparent 100%),
+    radial-gradient(1px 1px at 25% 65%, #cc88ff44 0%, transparent 100%),
+    radial-gradient(1px 1px at 50% 30%, #fff3 0%, transparent 100%),
+    radial-gradient(1px 1px at 70% 80%, #cc88ff33 0%, transparent 100%),
+    radial-gradient(1px 1px at 85% 20%, #fff4 0%, transparent 100%),
+    radial-gradient(2px 2px at 15% 90%, #cc88ff22 0%, transparent 100%),
+    radial-gradient(1px 1px at 60% 55%, #fff2 0%, transparent 100%),
+    radial-gradient(1px 1px at 40% 75%, #cc88ff33 0%, transparent 100%),
+    radial-gradient(1px 1px at 90% 45%, #fff3 0%, transparent 100%),
+    radial-gradient(1.5px 1.5px at 35% 10%, #cc88ff44 0%, transparent 100%);
+  pointer-events: none; z-index: 0;
+}
+
+/* ── NAV ──────────────────────────────────────────── */
+nav {
+  position: sticky; top: 0; z-index: 100;
+  background: rgba(6,0,15,0.92);
+  backdrop-filter: blur(12px);
+  border-bottom: 1px solid var(--border);
+  display: flex; align-items: center; gap: 0;
+  padding: 0 32px;
+}
+.nav-brand {
+  font-size: 1.15rem; font-weight: 700;
+  color: var(--accent2);
+  letter-spacing: 0.05em;
+  padding: 16px 24px 16px 0;
+  border-right: 1px solid var(--border);
+  margin-right: 16px;
+  text-shadow: 0 0 20px var(--accent);
+}
+.nav-tabs { display: flex; gap: 0; }
+.nav-tab {
+  padding: 16px 24px;
+  cursor: pointer;
+  font-size: 0.88rem;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--muted);
+  border-bottom: 2px solid transparent;
+  transition: all 0.2s;
+  user-select: none;
+}
+.nav-tab:hover { color: var(--accent3); }
+.nav-tab.active { color: var(--accent2); border-bottom-color: var(--accent); }
+
+/* ── PAGES ────────────────────────────────────────── */
+.page { display: none; position: relative; z-index: 1; }
+.page.active { display: block; }
+
+/* ── HERO ─────────────────────────────────────────── */
+.hero {
+  text-align: center;
+  padding: 64px 32px 40px;
+  background: radial-gradient(ellipse at 50% 0%, #2a005040 0%, transparent 70%);
+  border-bottom: 1px solid var(--border);
+  position: relative; overflow: hidden;
+}
+.hero-pulse {
+  position: absolute; top: 0; left: 50%; transform: translateX(-50%);
+  width: 600px; height: 300px;
+  background: radial-gradient(ellipse, #9b30ff15 0%, transparent 70%);
+  animation: pulse-glow 4s ease-in-out infinite;
+  pointer-events: none;
+}
+@keyframes pulse-glow {
+  0%,100% { opacity: 0.4; transform: translateX(-50%) scale(1); }
+  50% { opacity: 1; transform: translateX(-50%) scale(1.15); }
+}
+.hero-eyebrow {
+  font-size: 0.75rem; letter-spacing: 0.25em; text-transform: uppercase;
+  color: var(--accent); margin-bottom: 12px; font-weight: 700;
+}
+.hero-title {
+  font-size: clamp(3rem, 8vw, 6rem);
+  font-weight: 900; letter-spacing: -0.02em;
+  background: linear-gradient(135deg, #e090ff 0%, #9b30ff 50%, #c060ff 100%);
+  -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+  background-clip: text;
+  text-shadow: none;
+  margin-bottom: 8px;
+  line-height: 1;
+}
+.hero-subtitle {
+  font-size: 0.9rem; color: var(--muted); letter-spacing: 0.1em;
+  text-transform: uppercase; margin-bottom: 32px;
+}
+
+/* ── STATS GRID ───────────────────────────────────── */
+.stats-grid {
+  display: flex; flex-wrap: wrap; justify-content: center; gap: 12px;
+  max-width: 800px; margin: 0 auto 8px;
+}
+.stat-card {
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  padding: 14px 22px;
+  text-align: center;
+  min-width: 130px;
+}
+.stat-label {
+  font-size: 0.65rem; letter-spacing: 0.15em; text-transform: uppercase;
+  color: var(--muted); margin-bottom: 4px;
+}
+.stat-value {
+  font-size: 0.95rem; font-weight: 700; color: var(--accent3);
+}
+
+/* ── SECTION ──────────────────────────────────────── */
+.section { padding: 40px 32px; max-width: 1200px; margin: 0 auto; }
+.section-title {
+  font-size: 0.7rem; letter-spacing: 0.25em; text-transform: uppercase;
+  color: var(--accent); font-weight: 700; margin-bottom: 20px;
+  display: flex; align-items: center; gap: 12px;
+}
+.section-title::after {
+  content: ''; flex: 1; height: 1px; background: var(--border);
+}
+
+/* ── BODY PART CATEGORIES ─────────────────────────── */
+.categories-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+  gap: 16px;
+}
+.cat-card {
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  overflow: hidden;
+  cursor: pointer;
+  transition: all 0.25s;
+  position: relative;
+}
+.cat-card:hover { border-color: var(--accent); transform: translateY(-2px); box-shadow: 0 8px 32px #9b30ff25; }
+.cat-card.open { border-color: var(--accent2); }
+.cat-header {
+  padding: 20px 22px;
+  display: flex; align-items: center; gap: 14px;
+}
+.cat-icon {
+  font-size: 2rem; width: 52px; height: 52px;
+  display: flex; align-items: center; justify-content: center;
+  background: var(--bg3); border-radius: 12px;
+  flex-shrink: 0;
+}
+.cat-info { flex: 1; min-width: 0; }
+.cat-name { font-size: 1.05rem; font-weight: 700; color: var(--accent3); margin-bottom: 2px; }
+.cat-desc { font-size: 0.78rem; color: var(--muted); line-height: 1.4; }
+.cat-count {
+  font-size: 0.72rem; font-weight: 700; letter-spacing: 0.08em;
+  background: var(--bg3); border-radius: 20px; padding: 3px 10px;
+  color: var(--accent); border: 1px solid var(--border);
+  white-space: nowrap;
+}
+.cat-chevron {
+  font-size: 0.9rem; color: var(--muted); margin-left: 8px;
+  transition: transform 0.3s;
+}
+.cat-card.open .cat-chevron { transform: rotate(180deg); }
+
+.cat-body {
+  max-height: 0; overflow: hidden;
+  transition: max-height 0.4s ease;
+  border-top: 0px solid var(--border);
+}
+.cat-card.open .cat-body {
+  max-height: 2000px;
+  border-top: 1px solid var(--border);
+}
+.ability-list { padding: 16px; display: flex; flex-direction: column; gap: 10px; }
+
+.ability-item {
+  background: var(--bg2);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  padding: 14px 16px;
+  cursor: pointer;
+  transition: all 0.2s;
+}
+.ability-item:hover { border-color: var(--accent); background: var(--bg3); }
+.ability-item.expanded { border-color: var(--accent); }
+.ability-top {
+  display: flex; justify-content: space-between; align-items: flex-start; gap: 8px;
+}
+.ability-name { font-size: 0.9rem; font-weight: 700; color: var(--text); line-height: 1.3; }
+.ability-tier-badge {
+  font-size: 0.6rem; font-weight: 800; padding: 2px 8px; border-radius: 4px;
+  letter-spacing: 0.1em; white-space: nowrap; flex-shrink: 0;
+}
+.badge-s { background: #ff335520; color: var(--tier-s); border: 1px solid var(--tier-s)44; }
+.badge-a { background: #ff770020; color: var(--tier-a); border: 1px solid var(--tier-a)44; }
+.badge-b { background: #ffcc0020; color: var(--tier-b); border: 1px solid var(--tier-b)44; }
+.badge-c { background: #33dd6620; color: var(--tier-c); border: 1px solid var(--tier-c)44; }
+.badge-d { background: #44aaff20; color: var(--tier-d); border: 1px solid var(--tier-d)44; }
+.badge-e { background: #aaaacc20; color: var(--tier-e); border: 1px solid var(--tier-e)44; }
+
+.lethality-row {
+  display: flex; align-items: center; gap: 8px; margin-top: 6px;
+}
+.lethality-label { font-size: 0.65rem; color: var(--muted); white-space: nowrap; }
+.lethality-bar-bg {
+  flex: 1; height: 4px; background: var(--border); border-radius: 2px; overflow: hidden;
+}
+.lethality-bar-fill {
+  height: 100%; border-radius: 2px;
+  background: linear-gradient(90deg, var(--accent), var(--tier-s));
+  transition: width 0.6s ease;
+}
+.lethality-score { font-size: 0.7rem; color: var(--accent3); font-weight: 700; white-space: nowrap; }
+
+.ability-details {
+  margin-top: 10px; padding-top: 10px;
+  border-top: 1px solid var(--border);
+  display: none;
+  font-size: 0.82rem; color: var(--muted); line-height: 1.6;
+}
+.ability-item.expanded .ability-details { display: block; }
+.ability-details ul { margin: 8px 0 8px 16px; }
+.ability-details li { margin-bottom: 4px; }
+.ability-details em { color: var(--accent3); font-style: italic; }
+.ability-details .radius {
+  font-size: 0.7rem; color: var(--accent); font-weight: 600;
+  margin-bottom: 6px; letter-spacing: 0.05em;
+}
+
+/* ── SIZE CHART ───────────────────────────────────── */
+.size-chart-wrapper {
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: 16px;
+  overflow: hidden;
+}
+.size-chart-header {
+  padding: 16px 24px;
+  border-bottom: 1px solid var(--border);
+  display: flex; align-items: center; justify-content: space-between;
+}
+.size-chart-title {
+  font-size: 0.85rem; font-weight: 700; color: var(--accent3);
+}
+.size-chart-controls {
+  display: flex; gap: 8px; align-items: center;
+}
+.chart-btn {
+  background: var(--bg3); border: 1px solid var(--border);
+  color: var(--text); border-radius: 6px; padding: 5px 12px;
+  cursor: pointer; font-size: 0.8rem; transition: all 0.2s;
+}
+.chart-btn:hover { border-color: var(--accent); color: var(--accent3); }
+.chart-hint { font-size: 0.72rem; color: var(--muted); }
+#sizeCanvas {
+  display: block; width: 100%; cursor: grab;
+  background: linear-gradient(180deg, #0a0020 0%, #06000f 100%);
+}
+#sizeCanvas:active { cursor: grabbing; }
+
+/* ── PAGE 2 TIER LIST ─────────────────────────────── */
+.tier-section {
+  margin-bottom: 32px;
+}
+.tier-header {
+  display: flex; align-items: center; gap: 16px;
+  padding: 14px 20px; border-radius: 12px 12px 0 0;
+  margin-bottom: 2px;
+}
+.tier-label {
+  font-size: 1.5rem; font-weight: 900; letter-spacing: -0.02em;
+  min-width: 40px; text-align: center;
+}
+.tier-title { font-size: 0.95rem; font-weight: 700; }
+.tier-subtitle { font-size: 0.78rem; opacity: 0.7; }
+
+.tier-s-bg { background: linear-gradient(135deg, #ff335518, #3a0010); border: 1px solid #ff335530; }
+.tier-a-bg { background: linear-gradient(135deg, #ff770018, #3a1500); border: 1px solid #ff770030; }
+.tier-b-bg { background: linear-gradient(135deg, #ffcc0018, #3a2a00); border: 1px solid #ffcc0030; }
+.tier-c-bg { background: linear-gradient(135deg, #33dd6618, #003a18); border: 1px solid #33dd6630; }
+.tier-d-bg { background: linear-gradient(135deg, #44aaff18, #00183a); border: 1px solid #44aaff30; }
+.tier-e-bg { background: linear-gradient(135deg, #aaaacc18, #1a1a2a); border: 1px solid #aaaacc30; }
+
+.tier-abilities-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+  gap: 10px; padding: 12px;
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: 0 0 12px 12px;
+  border-top: none;
+}
+.tier-ability-card {
+  background: var(--bg2);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  padding: 14px;
+  cursor: pointer;
+  transition: all 0.2s;
+}
+.tier-ability-card:hover { border-color: var(--accent); background: var(--bg3); }
+.tier-ability-card.expanded { border-color: var(--accent); }
+.ta-name { font-size: 0.88rem; font-weight: 700; color: var(--text); margin-bottom: 4px; }
+.ta-type { font-size: 0.68rem; color: var(--accent); letter-spacing: 0.08em; text-transform: uppercase; margin-bottom: 6px; }
+.ta-desc { font-size: 0.79rem; color: var(--muted); line-height: 1.5; display: none; }
+.tier-ability-card.expanded .ta-desc { display: block; }
+.ta-effects { font-size: 0.78rem; color: var(--muted); margin-top: 8px; padding-top: 8px; border-top: 1px solid var(--border); display: none; }
+.tier-ability-card.expanded .ta-effects { display: block; }
+.ta-effects li { margin-bottom: 3px; margin-left: 14px; line-height: 1.4; }
+.ta-quote { font-style: italic; font-size: 0.77rem; color: var(--accent3); margin-top: 8px; }
+
+/* ── BAR CHARTS ───────────────────────────────────── */
+.charts-container {
+  display: grid; grid-template-columns: 1fr 1fr; gap: 24px;
+}
+@media (max-width: 768px) { .charts-container { grid-template-columns: 1fr; } }
+
+.chart-panel {
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  overflow: hidden;
+}
+.chart-panel-title {
+  padding: 14px 20px;
+  font-size: 0.8rem; font-weight: 700; color: var(--accent3);
+  letter-spacing: 0.08em; text-transform: uppercase;
+  border-bottom: 1px solid var(--border);
+}
+.bar-chart { padding: 16px 20px; }
+.bar-row {
+  display: flex; align-items: center; gap: 10px;
+  margin-bottom: 10px;
+}
+.bar-name {
+  font-size: 0.72rem; color: var(--text);
+  width: 160px; flex-shrink: 0;
+  line-height: 1.3;
+}
+.bar-track {
+  flex: 1; height: 22px;
+  background: var(--bg3); border-radius: 4px; overflow: hidden;
+  position: relative;
+}
+.bar-fill {
+  height: 100%; border-radius: 4px;
+  display: flex; align-items: center; justify-content: flex-end;
+  padding-right: 6px;
+  font-size: 0.68rem; font-weight: 700; color: #fff;
+  transition: width 1s ease;
+  min-width: 0;
+  width: 0;
+}
+.bar-fill.lethality { background: linear-gradient(90deg, #4a00aa, #cc00ff); }
+.bar-fill.casualty { background: linear-gradient(90deg, #aa0020, #ff3355); }
+
+/* ── SCROLL FADE IN ───────────────────────────────── */
+.fade-in { opacity: 0; transform: translateY(16px); transition: opacity 0.5s ease, transform 0.5s ease; }
+.fade-in.visible { opacity: 1; transform: none; }
+
+/* ── FOOTER ───────────────────────────────────────── */
+footer {
+  text-align: center; padding: 32px;
+  color: var(--muted); font-size: 0.75rem;
+  border-top: 1px solid var(--border);
+  margin-top: 40px;
+}
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <div class="nav-brand">🟣 VIOLET CODEX</div>
+  <div class="nav-tabs">
+    <div class="nav-tab active" onclick="showPage('p1', this)">Character Overview</div>
+    <div class="nav-tab" onclick="showPage('p2', this)">Tier List & Analytics</div>
+  </div>
+</nav>
+
+<!-- ═══════════════════════════════════════════════════════ PAGE 1 -->
+<div class="page active" id="p1">
+
+  <!-- HERO -->
+  <div class="hero">
+    <div class="hero-pulse"></div>
+    <div class="hero-eyebrow">🍑 &nbsp; Character Profile &nbsp; 🍑</div>
+    <div class="hero-title">VIOLET</div>
+    <div class="hero-subtitle">The Earth-Quaker &nbsp;·&nbsp; Devourer of Worlds &nbsp;·&nbsp; Giantess Absolute</div>
+    <div class="stats-grid">
+      <div class="stat-card"><div class="stat-label">Name</div><div class="stat-value">Violet</div></div>
+      <div class="stat-card"><div class="stat-label">Race</div><div class="stat-value">Giantess</div></div>
+      <div class="stat-card"><div class="stat-label">Gender</div><div class="stat-value">Female</div></div>
+      <div class="stat-card"><div class="stat-label">Age</div><div class="stat-value">???</div></div>
+      <div class="stat-card"><div class="stat-label">Height</div><div class="stat-value">Greater than Universe</div></div>
+      <div class="stat-card"><div class="stat-label">Weight</div><div class="stat-value">Indescribable</div></div>
+      <div class="stat-card"><div class="stat-label">Eyes</div><div class="stat-value">Blue</div></div>
+      <div class="stat-card"><div class="stat-label">Skin</div><div class="stat-value">Fair</div></div>
+      <div class="stat-card"><div class="stat-label">Build</div><div class="stat-value">Athletic</div></div>
+    </div>
+  </div>
+
+  <!-- CATEGORIES -->
+  <div class="section">
+    <div class="section-title">Abilities by Body Part</div>
+    <div class="categories-grid" id="catGrid"></div>
+  </div>
+
+  <!-- SIZE CHART -->
+  <div class="section">
+    <div class="section-title">Size Comparison Chart — Violet Across Tiers</div>
+    <div class="size-chart-wrapper">
+      <div class="size-chart-header">
+        <div>
+          <div class="size-chart-title">Violet vs. The Universe — Logarithmic Scale</div>
+          <div class="chart-hint" style="margin-top:4px">Scroll to zoom · Drag to pan · Hover for details</div>
+        </div>
+        <div class="size-chart-controls">
+          <button class="chart-btn" onclick="chartZoom(1.5)">＋ Zoom In</button>
+          <button class="chart-btn" onclick="chartZoom(0.667)">－ Zoom Out</button>
+          <button class="chart-btn" onclick="chartReset()">⟳ Reset</button>
+        </div>
+      </div>
+      <canvas id="sizeCanvas" height="480"></canvas>
+    </div>
+  </div>
+
+</div><!-- /page1 -->
+
+
+<!-- ═══════════════════════════════════════════════════════ PAGE 2 -->
+<div class="page" id="p2">
+
+  <div class="section">
+    <div class="section-title">Complete Ability Tier List</div>
+    <div id="tierListContainer"></div>
+  </div>
+
+  <div class="section">
+    <div class="section-title">Lethality &amp; Casualty Analytics</div>
+    <div class="charts-container">
+      <div class="chart-panel">
+        <div class="chart-panel-title">Lethality Rating (out of 10)</div>
+        <div class="bar-chart" id="lethalityChart"></div>
+      </div>
+      <div class="chart-panel">
+        <div class="chart-panel-title">Estimated Casualties (millions)</div>
+        <div class="bar-chart" id="casualtyChart"></div>
+      </div>
+    </div>
+  </div>
+
+</div><!-- /page2 -->
+
+<footer>Violet — The Giantess Codex &nbsp;·&nbsp; Based on provided character manual</footer>
+
+<script>
+// ══════════════════════════════════════════════════════════════
+// DATA
+// ══════════════════════════════════════════════════════════════
+
+const BODY_CATEGORIES = [
+  {
+    icon: '🍑',
+    name: 'Rear / Glutes',
+    desc: 'Primary seat of divine power. Eclipse-scale flesh that reshapes planets, bends gravity, and clenches reality into dust.',
+    abilities: [
+      {
+        name: 'The Clenchstorm',
+        subtitle: 'World-Smothering Grip',
+        tier: 'S', lethality: 10,
+        radius: 'Target radius: 500–1,000 km',
+        desc: 'Violet stands astride continents and clenches her titanic glutes with unnatural force. The air is vacuumed. The earth shrieks. Her glutes act like tectonic plates grinding together—except these plates pulse with vengeance.',
+        effects: ['Entire cities compressed into obsidian dust', 'Mountains implode inward from seismic waves', 'Sky darkens as clouds collapse from atmospheric pressure change'],
+        quote: '"We heard the clench in our bones... and then the bones shattered."'
+      },
+      {
+        name: 'The Gravitational Grip',
+        subtitle: 'Orbit-Warping Tense',
+        tier: 'S', lethality: 9.8,
+        radius: 'Target radius: planetary-scale orbit influence',
+        desc: 'By simply flexing her glutes, Violet alters local gravity. Moons drift. Oceans lift into the sky. Enemy ships spiral from orbit as her mass begins to pull them downward like a black hole wrapped in flesh.',
+        effects: ['Entire fleets fall without her ever moving', 'Planetary magnetic fields unravel, exposing surfaces to radiation', 'Those nearby feel their internal organs shifting under pressure'],
+        quote: '"Her flex warped the heavens. We burned before we ever reached her skin."'
+      },
+      {
+        name: 'The Cataclysmic Slam',
+        subtitle: 'Heavenfall',
+        tier: 'S', lethality: 9.5,
+        radius: 'Impact zone: 300–500 km radius',
+        desc: 'Violet leaps from low orbit and drops glutes-first onto a planetary surface. At 2,000 km tall, her mass is beyond comprehension—the force of her descent releases energy rivaling supervolcanic eruptions.',
+        effects: ['The impact vaporizes entire provinces', 'Shockwaves level entire hemispheres', 'The crust cracks like shattered glass for thousands of kilometers'],
+        quote: '"A shadow fell. Then came the slam. And everything after was just ash."'
+      },
+      {
+        name: 'The Continental Crush',
+        subtitle: 'The Split Seat',
+        tier: 'A', lethality: 9.0,
+        radius: 'Impact area: 1–2 entire tectonic plates',
+        desc: 'She sits—with deliberate contempt—straddling mountain ranges or capital cities. Her rear spans vast landscapes, and when she lowers herself, everything below is reformatted into a crater.',
+        effects: ['Continents split down the middle', 'Rivers reverse course', 'Survivors suffocate under atmospheric collapse'],
+        quote: '"She didn\'t crush us. She claimed us. And the world bent beneath her."'
+      },
+      {
+        name: 'The Pulse of Extinction',
+        subtitle: 'Rhythmic World Death',
+        tier: 'S', lethality: 8.5,
+        radius: 'Effect radius: planetary',
+        desc: 'While standing still, Violet\'s glutes begin to pulse. Each contraction releases waves of seismic, sonic, and gravitational energy. These waves circle the globe repeatedly, growing stronger each cycle.',
+        effects: ['Seas boil from resonant shock', 'Structures collapse in perfect rhythm', 'The final pulse cracks the planet\'s mantle'],
+        quote: '"She never moved. Yet the world died dancing to her rhythm."'
+      },
+      {
+        name: 'The Canyon of Judgment',
+        subtitle: 'Walking Calamity',
+        tier: 'A', lethality: 7.5,
+        radius: 'Effect path: any land she crosses',
+        desc: 'Violet walks across a landscape. Her glutes sway with divine weight, and each step leaves behind a scar kilometers deep. She grinds civilizations into the dust beneath her movement.',
+        effects: ['Cities erased beneath her stride', 'Roads curl up like parchment', 'The terrain behind her becomes uninhabitable'],
+        quote: '"We tried to track her. But her path was a canyon of bones."'
+      },
+      {
+        name: 'The Earthquake Sit',
+        subtitle: 'The Final Throne',
+        tier: 'B', lethality: 6.5,
+        radius: 'Impact area: 100–200 km radius',
+        desc: 'Violet targets a high seat—mountains, fortresses, even orbital elevators—and sits. Her mass collapses the landscape into a basin. The land itself screams as tectonic plates buckle.',
+        effects: ['Underground bunkers crushed into dust', 'Volcanoes forced to erupt from pressure', 'Skies change color for weeks after'],
+        quote: '"She needed no crown. Her seat became her scepter."'
+      },
+      {
+        name: 'Glutequake Wave',
+        subtitle: 'Seismic Pulse of Flesh',
+        tier: 'A', lethality: 8.8,
+        radius: 'Effect radius: continental-scale',
+        desc: 'Violet unleashes a full gluteal quake by tensing and rippling her glutes horizontally. This creates a circular seismic wave that spreads out in all directions like a super-tsunami of raw land-crushing power.',
+        effects: ['Cities buckle as if the ground turned to ocean', 'Skyscrapers collapse before the wave reaches them', 'The land is left cracked and trembling, like an open wound'],
+        quote: '"We saw the ripple pass across the fields. Then we realized the fields were gone."'
+      },
+      {
+        name: 'Tactical Clench',
+        subtitle: 'Precision Destruction',
+        tier: 'B', lethality: 7.2,
+        radius: 'Target: single fortress or structure',
+        desc: 'Violet performs a surgical glute clench while aiming at a specific location—like a fortress, command center, or starship hangar. The clench creates a micro-gravitational implosion directly beneath the target.',
+        effects: ['Buildings implode into fine powder', 'Air itself compresses into blasts that liquefy flesh', 'No surrounding terrain is damaged—only the target is utterly erased'],
+        quote: '"She clenched once. That was all. The citadel was simply no longer there."'
+      },
+      {
+        name: 'Butt Stomp',
+        subtitle: 'Descending Annihilation',
+        tier: 'A', lethality: 9.2,
+        radius: 'Impact: cratered deeper than Earth\'s mantle',
+        desc: 'Violet jumps slightly, turns midair, and lands with one glute first, slamming into terrain like a living meteor. It\'s not just mass—it\'s acceleration, concentration, and divine rage.',
+        effects: ['Land beneath is cratered deeper than Earth\'s mantle', 'Shockwaves trigger continent-wide volcanic eruptions', 'Survivors don\'t speak of it—they simply foam and collapse'],
+        quote: '"It was like the moon fell. But the moon had muscles."'
+      },
+      {
+        name: 'Gluteal Graviton Lock',
+        subtitle: 'Captive Collapse',
+        tier: 'A', lethality: 8.0,
+        radius: 'Orbital capture radius: variable',
+        desc: 'By flexing and rotating her glutes slowly, Violet creates a rotating gravity well behind her. Enemy ships, flying creatures, or missile barrages are pulled in and crushed mid-air before ever reaching her.',
+        effects: ['Debris spirals into her glutes like insects into flame', 'Metals bend and screech as they\'re compacted into gluteal orbit', 'No target escapes once pulled into the lock'],
+        quote: '"We fired everything. Nothing arrived. Only the sound of metal dying."'
+      },
+      {
+        name: 'Gluteal Eclipse Squat',
+        subtitle: 'Planetary Omen',
+        tier: 'B', lethality: 6.0,
+        radius: 'Sky-wide planetary coverage',
+        desc: 'Violet squats slowly, lowering her glutes toward a planet without landing—just close enough to blot out the sun and create a sky-wide rear-shaped silhouette.',
+        effects: ['The world plunges into cold, red-black darkness', 'Satellites fail. Panic riots begin. Religions collapse.', 'The ozone burns from atmospheric compression'],
+        quote: '"We saw the sky darken. And then we saw why. And we prayed to die before it touched down."'
+      },
+      {
+        name: 'The Split Slam',
+        subtitle: 'Tectonic Shear',
+        tier: 'S', lethality: 9.7,
+        radius: 'Two separate tectonic zones simultaneously',
+        desc: 'Violet jumps and lands in a split, smashing both glutes into separate land masses. The seismic pressure causes tectonic shearing between the two zones.',
+        effects: ['Oceans boil as they\'re dragged across fault lines', 'Mountain ranges turn to rubble from opposing forces', 'Entire tectonic plates drift permanently'],
+        quote: '"She landed with such force that our calendars had to reset to zero."'
+      },
+      {
+        name: 'The Sit of Silence',
+        subtitle: 'Mass Suffocation Event',
+        tier: 'S', lethality: 9.3,
+        radius: 'Global atmospheric collapse',
+        desc: 'Violet slowly lowers herself over a large landmass and traps the atmosphere underneath her rear. The sheer pressure displacement kills oxygen flow and silences the world.',
+        effects: ['Entire cities suffocate in minutes', 'Sound itself stops traveling', 'All that remains is the pulsing of her breath above'],
+        quote: '"She didn\'t crush us. She just sat... and we forgot how to breathe."'
+      },
+    ]
+  },
+  {
+    icon: '🦵',
+    name: 'Thighs',
+    desc: 'Colossal pillars of divine muscle capable of sealing off light, shearing dimensions, and crushing empires beneath kneecaps the size of mountains.',
+    abilities: [
+      {
+        name: 'Thigh Eclipse Collapse',
+        subtitle: 'Dimensional Seal',
+        tier: 'S', lethality: 10,
+        radius: 'Galactic cluster scale',
+        desc: 'She positions her thighs in orbit, slowly drawing them together until they seal off light and energy between them. Stars dim. Space trembles. Then she spreads her legs wide, releasing gravitational tension that implodes all caught in the void.',
+        effects: ['Stars dim and space trembles', 'All caught between thighs implode in silent cosmic death', 'The void persists as a dead zone for eons'],
+        quote: '"The silence between her thighs was louder than any scream."'
+      },
+      {
+        name: 'Multiverse Split Straddle',
+        subtitle: 'Reality Fray',
+        tier: 'S', lethality: 10,
+        radius: 'Multiple dimensions',
+        desc: 'Violet performs a cosmic split, her colossal thighs tearing across multiple dimensions. The fabric of reality frays between her legs—entire planes of existence shear apart from the opposing forces of her thighs.',
+        effects: ['Multiple dimensions shear apart', 'The fabric of reality frays permanently', 'Entire planes of existence cease to be'],
+        quote: '"She simply stretched. And existence tore."'
+      },
+      {
+        name: 'Thigh Slam Faultbreaker',
+        subtitle: 'Tectonic Detonator',
+        tier: 'B', lethality: 8.5,
+        radius: 'Regional — creates new fault lines',
+        desc: 'She slams both thighs down beside a region. The pressure creates new fault lines that detonate the landscape like a broken eggshell. Lava rises. Civilization ends in fire.',
+        effects: ['New fault lines rip across the region', 'The landscape detonates like a broken eggshell', 'Lava rises and civilization ends in fire'],
+        quote: '"The earth had no choice but to crack."'
+      },
+      {
+        name: 'Continental Straddle Suffocation',
+        subtitle: 'Oxygen Extinction',
+        tier: 'B', lethality: 8.0,
+        radius: 'Continental scale',
+        desc: 'She lowers her body until her thighs hover miles above. The air pressure alone causes hurricanes and implosions. The mere presence of her thighs snuffs out oxygen, suffocating millions.',
+        effects: ['Air pressure causes hurricanes and implosions', 'Oxygen is snuffed out over entire continents', 'Millions suffocate before any physical contact'],
+        quote: '"She never touched the ground. And yet we all stopped breathing."'
+      },
+      {
+        name: 'Thigh Crush Kneel',
+        subtitle: 'Imperial Flattening',
+        tier: 'B', lethality: 8.7,
+        radius: 'Empire-wide',
+        desc: 'Violet kneels, bringing her thighs down upon an empire. Palaces, temples, and armies are flattened beneath kneecaps the size of mountains, never to rise again.',
+        effects: ['Palaces and temples flattened instantly', 'Armies wiped from existence under kneecaps', 'The empire simply ceases to exist geographically'],
+        quote: '"We had built our civilization for a thousand years. She knelt for a second."'
+      },
+      {
+        name: 'Thigh Drag Avalanche',
+        subtitle: 'Mountain Cleaver',
+        tier: 'C', lethality: 6.8,
+        radius: 'City-scale surrounding area',
+        desc: 'She drags one thigh across a mountain range overlooking the city. The result: an avalanche of stone and snow, triggered by her skin alone, that buries everything.',
+        effects: ['Entire mountain ranges cleaved by thigh contact', 'City-burying avalanches triggered by skin friction', 'Geological changes visible from orbit'],
+        quote: '"The mountain became a weapon. But she was the wielder."'
+      },
+      {
+        name: 'Thigh Curtain Eclipse',
+        subtitle: 'Sunless Age',
+        tier: 'D', lethality: 4.0,
+        radius: 'National scale shadow',
+        desc: 'Violet lies down on her side, and her thigh blocks the sky for days. Sunlight gone. Communication cut. Civilization breaks mentally under the pressure of shadow and awe.',
+        effects: ['Sunlight blocked for days', 'All communication systems cut', 'Civilization collapses mentally without physical destruction'],
+        quote: '"It was just a thigh. But it stole our sun."'
+      },
+      {
+        name: 'Thigh Horizon',
+        subtitle: 'Mass Hysteria Presence',
+        tier: 'D', lethality: 3.5,
+        radius: 'Visible across entire country',
+        desc: 'She lays on the land just beyond a country\'s borders. Her thighs rise like a new mountain range, visible from all points. The sight alone causes mass hysteria and collapse of society.',
+        effects: ['Thighs rise as visible as new mountain range', 'Mass hysteria spreads across entire country', 'Society collapses without a single strike'],
+        quote: '"We saw the new horizon. It breathed. And we fled."'
+      }
+    ]
+  },
+  {
+    icon: '🫀',
+    name: 'Hips',
+    desc: 'Capable of generating centrifugal spirals that consume galaxies, delivering planet-splitting slams, and blotting out suns in a single rotational sweep.',
+    abilities: [
+      {
+        name: 'Universal Hip Spiral',
+        subtitle: 'Galaxy-Drain Vortex',
+        tier: 'S', lethality: 10,
+        radius: 'Galaxy-scale gravitational spiral',
+        desc: 'By rotating her hips once in space, she creates a centrifugal force spiral so vast it draws in light, gas, and planets like water down a drain. Civilizations vanish into the black vortex created by her motion.',
+        effects: ['Light itself is drawn into the spiral', 'Entire planets are consumed by the vortex', 'Civilizations vanish and are never seen again'],
+        quote: '"She turned her hips. The galaxy followed."'
+      },
+      {
+        name: 'Womb of Cataclysm',
+        subtitle: 'Kinetic Birth of Destruction',
+        tier: 'S', lethality: 10,
+        radius: 'Spiral arm of a galaxy',
+        desc: 'She curls into a fetal position mid-galaxy, her hips forming a cradle. Then, she expands, like a birth of destruction. The kinetic burst of energy undoes star formation, and what remains is a void, a dead zone, a grave of radiance.',
+        effects: ['Star formation permanently undone', 'A dead zone is created where light cannot survive', 'The grave of radiance persists for eternity'],
+        quote: '"From her stillness came the end of everything."'
+      },
+      {
+        name: 'Hip-Slam Cataclysm',
+        subtitle: 'Planetary Split',
+        tier: 'A', lethality: 9.5,
+        radius: 'Planetary surface',
+        desc: 'She twists midair and slams a single hip into a planet\'s surface. The impact splits tectonic plates, launches oceans into orbit, and sets the sky aflame. There are no survivors—only scorched remains.',
+        effects: ['Tectonic plates split from the impact', 'Oceans launched into orbit', 'The sky ignites and no survivors remain'],
+        quote: '"One hip. One planet. Zero survivors."'
+      },
+      {
+        name: 'Hips of the Eclipse',
+        subtitle: 'Millennial Darkness',
+        tier: 'A', lethality: 7.0,
+        radius: 'Planetary eclipse — millennia-long',
+        desc: 'She aligns herself between a planet and its sun, casting a millennia-long shadow. Crops fail. Cultures collapse. When the people begin to pray for light again—she crashes down and grants only darkness.',
+        effects: ['Millennia-long shadow over entire planet', 'Crops fail and cultures collapse from darkness', 'Prayer for light is answered with destruction'],
+        quote: '"We prayed for the sun. She answered."'
+      },
+      {
+        name: 'Hip Quake March',
+        subtitle: 'Seismic Walk of Doom',
+        tier: 'B', lethality: 8.3,
+        radius: 'Continental path of march',
+        desc: 'With each massive step across the land, her hips swing wide and impact the ground with enough force to register on planetary sensors. Cities are pulverized just from the secondary shockwave.',
+        effects: ['Each step registers on planetary seismic sensors', 'Cities pulverized by secondary shockwaves alone', 'The path of march becomes permanently uninhabitable'],
+        quote: '"She was just walking. That was enough."'
+      },
+      {
+        name: 'Hip Wave Rebound',
+        subtitle: 'Sonic Wall of Wind',
+        tier: 'C', lethality: 6.2,
+        radius: 'City-scale blast radius',
+        desc: 'A quick, deliberate swing of her hip sends a sonic wall of wind down into a metropolis, stripping roofs, toppling towers, and lifting bodies off the ground.',
+        effects: ['Roofs stripped citywide from sonic wind blast', 'Towers toppled across the metropolis', 'Bodies lifted off the ground by sheer wind force'],
+        quote: '"It was just her hip moving. The city called it the Great Wind."'
+      },
+      {
+        name: 'Hip Hover of Humiliation',
+        subtitle: 'Psychological Siege',
+        tier: 'D', lethality: 3.0,
+        radius: 'Capital city coverage',
+        desc: 'She squats just above a capital city—cheeks casting eternal night upon it. Buildings tremble not from contact, but from the threat of her mass. They surrender before she moves.',
+        effects: ['Eternal night over the capital', 'Buildings tremble from threat alone', 'Full surrender before any physical contact'],
+        quote: '"She never sat. But we surrendered as if she had crushed us already."'
+      }
+    ]
+  },
+  {
+    icon: '🌌',
+    name: 'Full Body / Cosmic',
+    desc: 'Universe-altering attacks employing her entire divine form — from planetary twerk-quakes to multiverse-reshaping exercises that forge galaxies in her shadow.',
+    abilities: [
+      {
+        name: 'Gluteal Meteor Shower',
+        subtitle: 'Extinction Bombardment',
+        tier: 'A', lethality: 9.6,
+        radius: 'Planetary surface — full bombardment',
+        desc: 'She summons asteroids and moons into her orbit, crushing them between her thighs. Then, with a hip jerk, she flings the debris at light speed toward the planet—an extinction-level bombardment born of her body.',
+        effects: ['Moons and asteroids crushed between thighs', 'Debris flung at light speed toward the target planet', 'Extinction-level bombardment from divine body mechanics'],
+        quote: '"The sky rained stone. She had made it so."'
+      },
+      {
+        name: 'Planetary Twerk Quake',
+        subtitle: 'Core Dissonance',
+        tier: 'A', lethality: 9.0,
+        radius: 'Planetary interior disruption',
+        desc: 'With deliberate rhythm, she twerks in the upper atmosphere, sending seismic waves down into the core. The harmonics cause planetary dissonance, eventually shattering the world from the inside out.',
+        effects: ['Seismic harmonics penetrate to planetary core', 'Planetary dissonance builds with each pulse', 'World shatters from the inside out'],
+        quote: '"She danced above us. And we died below."'
+      },
+      {
+        name: 'Gluteal Fold Collapse',
+        subtitle: 'Singularity Formation',
+        tier: 'S', lethality: 10,
+        radius: 'Star cluster implosion',
+        desc: 'She reclines upon a cluster of stars, and the mere folding of her glutes around the astral cluster compresses it into a singularity. This mini black hole devours the civilization, its records, and even the gods who watched.',
+        effects: ['Star cluster compressed into a singularity', 'Civilization devoured by the resulting black hole', 'Even the gods who watched are consumed'],
+        quote: '"Even gods can be eaten by the dark she makes."'
+      },
+      {
+        name: 'Reverse Sit of Oblivion',
+        subtitle: 'Divine Vaporization',
+        tier: 'A', lethality: 9.8,
+        radius: 'Planetary surface vaporization',
+        desc: 'Hovering above the planet, she descends backward, her glutes growing brighter with cosmic energy. When she contacts the crust, it vaporizes instantly under divine weight and heat.',
+        effects: ['The crust vaporizes on contact', 'Divine heat radiates across the planet', 'No trace remains of surface civilization'],
+        quote: '"The last thing they saw was her descent. Then, nothing."'
+      },
+      {
+        name: 'The 13 Clenches — Ritual of Unmaking',
+        subtitle: 'Progressive Planetary Apocalypse',
+        tier: 'S', lethality: 10,
+        radius: 'Escalating from local to planetary destruction',
+        desc: 'A ritual sequence of 13 escalating clenches. Each one grows more intense—a prophecy fulfilled. From "The Whisper of Pressure" (I) where wind dies and birds fall, to "The Final Pulse" (XIII) where the planet is reshaped into her seat of wrath.',
+        effects: [
+          'Clench I: Wind dies, birds fall, ground hums',
+          'Clench VII: Water becomes blood, people die from pressure',
+          'Clench XIII: Continents ripple like cloth — the world becomes her seat'
+        ],
+        quote: '"The planet did not explode. It bowed."'
+      }
+    ]
+  }
+];
+
+const TIER_LIST = [
+  {
+    tier: 'S', label: 'S', color: 'var(--tier-s)',
+    title: 'Extinction Level', cssClass: 'tier-s-bg',
+    desc: 'These strikes are apocalyptic. They can destroy continents or entire planets.',
+    abilities: [
+      { name: 'Final Planetfall Slam', type: 'Glute Slam', desc: 'A full-force slam of Violet\'s glutes. Destroys everything beneath, turning continents to magma.' },
+      { name: 'Pulse of Extinction', type: 'Rhythmic Destruction', desc: 'Repeated, increasing glutes pulses leading to a planet-wide quake and structural collapse.' },
+      { name: 'Clench Storm', type: 'Sustained Assault', desc: 'A prolonged series of clenches generating escalating seismic events, ending in planetary collapse.' },
+      { name: 'Cataclysmic Grind', type: 'Terrain Erasure', desc: 'She drags her glutes across landmasses, grinding mountains into dust and tearing the crust apart.' },
+      { name: 'Twin-Moon Collapse', type: 'Dual Impact', desc: 'A simultaneous smash of both glutes, shattering tectonic plates and causing mass extinction.' },
+      { name: 'The Cosmic Scrape', type: 'Galactic Annihilation', desc: 'Violet drags her rear across a thousand light-years, flattening solar systems into a celestial smear, leaving behind a permanent constellation.' },
+      { name: 'Eclipse Sweep', type: 'System Alteration', desc: 'She grinds her rear along the equator of a gas giant, altering gravitational alignment across five star systems.' },
+      { name: 'Star-Womb Smother', type: 'Galactic Crush', desc: 'She lies across an entire spiral arm of the galaxy, causing star clusters to collapse under her hips.' },
+      { name: 'Thigh Eclipse Collapse', type: 'Dimensional Void', desc: 'Thighs drawn together seal off light and energy between them, then explosive spread implodes all caught in the void.' },
+      { name: 'Universal Hip Spiral', type: 'Galaxy Drain', desc: 'A single hip rotation creates a centrifugal spiral that draws in light, gas, and entire planets.' },
+      { name: 'Gluteal Fold Collapse', type: 'Singularity', desc: 'The mere folding of her glutes around a star cluster compresses it into a singularity.' },
+    ]
+  },
+  {
+    tier: 'A', label: 'A', color: 'var(--tier-a)',
+    title: 'Nation-Level Annihilation', cssClass: 'tier-a-bg',
+    desc: 'These strikes can destroy cities, nations, and cause permanent geological changes.',
+    abilities: [
+      { name: 'Tectonic Pulse', type: 'Crust Collapse', desc: 'A powerful pulse that sends shockwaves deep into the crust, collapsing regions and creating new fault lines.' },
+      { name: 'Apocalyptic Clench Descent', type: 'Hovering Assault', desc: 'Hovering, pulsing, and clenching before a devastating slam; each pulse fractures more land.' },
+      { name: 'Earthquake Slam', type: 'Controlled Impact', desc: 'A controlled slam causing a megathrust quake, tsunamis, and mountain crumbling.' },
+      { name: 'Obliteration Bounce', type: 'Repeated Impact', desc: 'Violet bounces lightly but causes major impact, vaporizing land with each repetition.' },
+      { name: 'Tectonic Tear', type: 'Grinding Erasure', desc: 'A grind across a continent, tearing civilization apart over minutes rather than instantly.' },
+      { name: 'Continent Swipe', type: 'Terrain Wipe', desc: 'Violet sweeps her rear across a continent like wiping chalk from a board—cities ground into vapor.' },
+      { name: 'Hip-Slam Cataclysm', type: 'Planetary Split', desc: 'Twisting midair, she slams one hip into the planet surface, splitting tectonic plates and igniting the sky.' },
+      { name: 'Gluteal Meteor Shower', type: 'Light-Speed Bombardment', desc: 'Crushes moons and asteroids between thighs, then flings debris at light speed toward the target planet.' },
+      { name: 'Planetary Twerk Quake', type: 'Core Dissonance', desc: 'Rhythmic twerking in the upper atmosphere sends seismic waves into the core, shattering the world from inside.' },
+    ]
+  },
+  {
+    tier: 'B', label: 'B', color: 'var(--tier-b)',
+    title: 'City-Level Destruction', cssClass: 'tier-b-bg',
+    desc: 'Capable of reducing cities to rubble and annihilating armies.',
+    abilities: [
+      { name: 'Glutes Wave', type: 'Energy Pulse', desc: 'A directed wave of energy sent from a pulse, flattening infrastructure across dozens of kilometers.' },
+      { name: 'Tactical Clench', type: 'Precision Strike', desc: 'A focused, high-pressure clench that targets a specific region or fortress, collapsing it inward.' },
+      { name: 'Buttquake Pulse', type: 'Regional Seismic', desc: 'A mid-level clench that causes regional seismic shocks, collapsing cities in the zone.' },
+      { name: 'Thrustquake', type: 'Ripple Strike', desc: 'A downward thrust that sends a ripple quake, causing destruction in its path.' },
+      { name: 'Glutes Snap', type: 'Shockwave', desc: 'A quick, intense clench that sends shockwaves, disrupting and destroying key structures.' },
+      { name: 'Border Erasure', type: 'Geopolitical Wipe', desc: 'Drags her glutes across a contested border, wiping it—and both militaries—out entirely.' },
+      { name: 'Thigh Crush Kneel', type: 'Imperial Flattening', desc: 'Violet kneels, bringing thighs down upon an empire—palaces and armies crushed under kneecaps the size of mountains.' },
+      { name: 'Gluteal Eclipse Squat', type: 'Psychological Terror', desc: 'Squats near a planet without landing—just close enough to blot out the sun and create a rear-shaped silhouette.' },
+    ]
+  },
+  {
+    tier: 'C', label: 'C', color: 'var(--tier-c)',
+    title: 'Local Devastation', cssClass: 'tier-c-bg',
+    desc: 'Destructive to towns, villages, and tactical positions. Psychological warfare included.',
+    abilities: [
+      { name: 'Glutes Ground Thrust', type: 'Terrain Crack', desc: 'A controlled impact that cracks land and damages enemy encampments or armies.' },
+      { name: 'Glutes Shudder', type: 'Structure Collapse', desc: 'A lighter shockwave that shatters walls and topples towers in nearby areas.' },
+      { name: 'Glutes Heatwave', type: 'Environmental', desc: 'A searing radiance from her glutes that causes dehydration, equipment failure, and plant death.' },
+      { name: 'Glutes Breach', type: 'Warfront Disruption', desc: 'A directional grind that causes the earth to crack along a path; useful in warfront disruption.' },
+      { name: 'Cheek Crawl', type: 'Urban Erasure', desc: 'Slowly crawls across a city, rear grinding over neighborhoods with deliberate rhythm.' },
+      { name: 'Wipe of Silence', type: 'Clean Erasure', desc: 'A single backward drag wipes a city off the face of the earth—no crater, just a smooth landpad.' },
+      { name: 'Hip Wave Rebound', type: 'Sonic Strike', desc: 'A quick hip swing sends a sonic wall of wind into a metropolis, stripping roofs and toppling towers.' },
+    ]
+  },
+  {
+    tier: 'D', label: 'D', color: 'var(--tier-d)',
+    title: 'Psychological & Disruption', cssClass: 'tier-d-bg',
+    desc: 'Symbolic or tactical—used for fear, warnings, or tactical interference.',
+    abilities: [
+      { name: 'Glutes Vibration', type: 'Structural Wear', desc: 'A prolonged tremor to wear down structures and nerves.' },
+      { name: 'Glutes Tremor', type: 'Battlefield Confusion', desc: 'A basic tremor that causes unease, minor collapses, and battlefield confusion.' },
+      { name: 'Glutes Echo', type: 'Sonic Disruption', desc: 'A sonic shockwave that deafens and distracts enemies without massive damage.' },
+      { name: 'Glutes Air Distortion', type: 'Vision Disruption', desc: 'Pulsing distorts vision, disorienting enemies during battle.' },
+      { name: 'Glutes Ripple', type: 'Formation Breaker', desc: 'A subtle wave that knocks people off-balance and disrupts enemy formations.' },
+      { name: 'Rear Hover', type: 'Fear Induction', desc: 'Lowers her glutes just above a city—never touching, but so close that buildings creak and oxygen thins.' },
+      { name: 'Cheek Marking', type: 'Sacred Scar', desc: 'Sits briefly, leaves a perfect warm imprint. The city sees it every day—and knows what could return.' },
+      { name: 'Gluteal Quake Countdown', type: 'Psychological Countdown', desc: 'Taps one glute rhythmically against a mountain—each tap shakes the earth more violently, counting down to judgment.' },
+    ]
+  },
+  {
+    tier: 'E', label: 'E', color: 'var(--tier-e)',
+    title: 'Gentle Warning', cssClass: 'tier-e-bg',
+    desc: 'Used when she is merciful—or simply amused.',
+    abilities: [
+      { name: 'Glute Kiss Tap', type: 'Divine Touch', desc: 'She touches the land with a single centimeter of cheek. A city is jostled, not destroyed. Like a finger tap from a deity.' },
+      { name: 'Flex-Twitch Quiver', type: 'Warning Flex', desc: 'She flexes one cheek in mid-air. The quake is no worse than a thunderstorm—but the message is clear.' },
+      { name: 'Sit Tease Breeze', type: 'Atmospheric Shift', desc: 'Lands on a nearby ocean and causes wind patterns to reshape weather on land.' },
+      { name: 'Impression Near-Miss', type: 'Sacred Imprint', desc: 'Drops just outside a city. The impact is minimal, but the imprint becomes a pilgrimage site for generations.' },
+      { name: 'Gluteal Curtain Drop', type: 'Divine Presence', desc: 'Lowers both glutes just enough to block the sky for a few minutes, casting the region in warm twilight.' },
+      { name: 'Cheek of Mercy', type: 'Merciful Warning', desc: 'Lowers one cheek gently into a meadow beside a defiant village, toppling buildings but leaving them alive.' },
+    ]
+  }
+];
+
+// Abilities with explicit lethality scores for bar chart
+const LETHAL_DATA = [
+  { name: 'The Clenchstorm', lethality: 10.0, casualties: 7000 },
+  { name: 'The Split Slam', lethality: 9.7, casualties: 9000 },
+  { name: 'The Cataclysmic Slam', lethality: 9.5, casualties: 5000 },
+  { name: 'Gluteal Meteor Shower', lethality: 9.6, casualties: 8000 },
+  { name: 'The Gravitational Grip', lethality: 9.8, casualties: 9500 },
+  { name: 'Reverse Sit of Oblivion', lethality: 9.8, casualties: 9800 },
+  { name: 'Butt Stomp', lethality: 9.2, casualties: 6000 },
+  { name: 'The Sit of Silence', lethality: 9.3, casualties: 7500 },
+  { name: 'The Continental Crush', lethality: 9.0, casualties: 8500 },
+  { name: 'Glutequake Wave', lethality: 8.8, casualties: 4000 },
+  { name: 'Gluteal Graviton Lock', lethality: 8.0, casualties: 2000 },
+  { name: 'The Pulse of Extinction', lethality: 8.5, casualties: 10000 },
+  { name: 'Hip Quake March', lethality: 8.3, casualties: 3500 },
+  { name: 'Thigh Slam Faultbreaker', lethality: 8.5, casualties: 4500 },
+  { name: 'The Canyon of Judgment', lethality: 7.5, casualties: 1500 },
+];
+
+// ══════════════════════════════════════════════════════════════
+// NAV
+// ══════════════════════════════════════════════════════════════
+function showPage(id, tab) {
+  document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
+  document.querySelectorAll('.nav-tab').forEach(t => t.classList.remove('active'));
+  document.getElementById(id).classList.add('active');
+  tab.classList.add('active');
+  if (id === 'p2') {
+    setTimeout(animateBars, 200);
+  }
+}
+
+// ══════════════════════════════════════════════════════════════
+// RENDER CATEGORIES (Page 1)
+// ══════════════════════════════════════════════════════════════
+function tierBadge(tier) {
+  return `<span class="ability-tier-badge badge-${tier.toLowerCase()}">${tier}-TIER</span>`;
+}
+
+function renderCategories() {
+  const grid = document.getElementById('catGrid');
+  grid.innerHTML = BODY_CATEGORIES.map((cat, ci) => `
+    <div class="cat-card" id="cat-${ci}">
+      <div class="cat-header" onclick="toggleCat(${ci})">
+        <div class="cat-icon">${cat.icon}</div>
+        <div class="cat-info">
+          <div class="cat-name">${cat.name}</div>
+          <div class="cat-desc">${cat.desc.substring(0,80)}…</div>
+        </div>
+        <span class="cat-count">${cat.abilities.length} abilities</span>
+        <span class="cat-chevron">▾</span>
+      </div>
+      <div class="cat-body">
+        <div class="ability-list">
+          ${cat.abilities.map((ab, ai) => `
+            <div class="ability-item" id="ab-${ci}-${ai}" onclick="toggleAbility(${ci},${ai})">
+              <div class="ability-top">
+                <div class="ability-name">${ab.name} <span style="font-size:0.75rem;color:var(--muted);font-weight:400">— ${ab.subtitle}</span></div>
+                ${tierBadge(ab.tier)}
+              </div>
+              ${ab.lethality ? `
+              <div class="lethality-row">
+                <span class="lethality-label">Lethality</span>
+                <div class="lethality-bar-bg"><div class="lethality-bar-fill" style="width:${ab.lethality*10}%"></div></div>
+                <span class="lethality-score">${ab.lethality}/10</span>
+              </div>` : ''}
+              <div class="ability-details">
+                ${ab.radius ? `<div class="radius">📍 ${ab.radius}</div>` : ''}
+                <p>${ab.desc}</p>
+                ${ab.effects ? `<ul>${ab.effects.map(e=>`<li>${e}</li>`).join('')}</ul>` : ''}
+                ${ab.quote ? `<em>${ab.quote}</em>` : ''}
+              </div>
+            </div>
+          `).join('')}
+        </div>
+      </div>
+    </div>
+  `).join('');
+}
+
+function toggleCat(ci) {
+  const card = document.getElementById(`cat-${ci}`);
+  card.classList.toggle('open');
+}
+
+function toggleAbility(ci, ai) {
+  const el = document.getElementById(`ab-${ci}-${ai}`);
+  el.classList.toggle('expanded');
+}
+
+// ══════════════════════════════════════════════════════════════
+// RENDER TIER LIST (Page 2)
+// ══════════════════════════════════════════════════════════════
+function renderTierList() {
+  const container = document.getElementById('tierListContainer');
+  container.innerHTML = TIER_LIST.map(tier => `
+    <div class="tier-section">
+      <div class="tier-header ${tier.cssClass}">
+        <span class="tier-label" style="color:${tier.color}">${tier.label}</span>
+        <div>
+          <div class="tier-title">${tier.title}</div>
+          <div class="tier-subtitle">${tier.desc}</div>
+        </div>
+      </div>
+      <div class="tier-abilities-grid">
+        ${tier.abilities.map((ab, i) => `
+          <div class="tier-ability-card" onclick="toggleTierAbility(this)">
+            <div class="ta-name">${ab.name}</div>
+            <div class="ta-type">${ab.type}</div>
+            <div class="ta-desc">${ab.desc}</div>
+          </div>
+        `).join('')}
+      </div>
+    </div>
+  `).join('');
+}
+
+function toggleTierAbility(el) {
+  el.classList.toggle('expanded');
+}
+
+// ══════════════════════════════════════════════════════════════
+// BAR CHARTS (Page 2)
+// ══════════════════════════════════════════════════════════════
+function renderBarCharts() {
+  // Lethality
+  const letEl = document.getElementById('lethalityChart');
+  const sorted = [...LETHAL_DATA].sort((a,b) => b.lethality - a.lethality);
+  letEl.innerHTML = sorted.map(d => `
+    <div class="bar-row">
+      <div class="bar-name">${d.name}</div>
+      <div class="bar-track">
+        <div class="bar-fill lethality" data-target="${d.lethality * 10}" style="width:0%">
+          ${d.lethality}/10
+        </div>
+      </div>
+    </div>
+  `).join('');
+
+  // Casualties
+  const casEl = document.getElementById('casualtyChart');
+  const casMax = Math.max(...LETHAL_DATA.map(d=>d.casualties));
+  const casSorted = [...LETHAL_DATA].sort((a,b) => b.casualties - a.casualties);
+  casEl.innerHTML = casSorted.map(d => `
+    <div class="bar-row">
+      <div class="bar-name">${d.name}</div>
+      <div class="bar-track">
+        <div class="bar-fill casualty" data-target="${(d.casualties/casMax*100).toFixed(1)}" style="width:0%">
+          ${d.casualties >= 1000 ? (d.casualties/1000).toFixed(0)+'B+' : d.casualties+'M+'}
+        </div>
+      </div>
+    </div>
+  `).join('');
+}
+
+function animateBars() {
+  document.querySelectorAll('.bar-fill').forEach(bar => {
+    const target = bar.getAttribute('data-target');
+    bar.style.width = target + '%';
+  });
+}
+
+// ══════════════════════════════════════════════════════════════
+// SIZE COMPARISON CANVAS
+// ══════════════════════════════════════════════════════════════
+const REFERENCES = [
+  { label: 'Human', m: 1.8, color: '#88aaff', emoji: '👤' },
+  { label: 'Skyscraper', m: 828, color: '#aaddff', emoji: '🏢' },
+  { label: 'Mt. Everest', m: 8849, color: '#bbccee', emoji: '⛰️' },
+  { label: 'City (NYC)', m: 35000, color: '#ccbbff', emoji: '🌆' },
+  { label: 'Continent', m: 3e6, color: '#ddbbff', emoji: '🗺️' },
+  { label: 'Earth', m: 1.27e7, color: '#44aaff', emoji: '🌍' },
+  { label: 'Moon', m: 3.47e6, color: '#aaaacc', emoji: '🌙' },
+  { label: 'Jupiter', m: 1.4e8, color: '#ffaa44', emoji: '🪐' },
+  { label: 'Sun', m: 1.39e9, color: '#ffdd44', emoji: '☀️' },
+  { label: '1 Light Year', m: 9.46e15, color: '#ff88aa', emoji: '✨' },
+  { label: 'Milky Way', m: 9.46e20, color: '#cc88ff', emoji: '🌌' },
+  { label: 'Observable Universe', m: 8.8e26, color: '#ffffff', emoji: '🔭' },
+];
+
+const VIOLET_TIERS = [
+  { tier: 'E', label: 'Tier E', m: 2000, color: '#aaaacc', desc: 'Gentle Warning Scale' },
+  { tier: 'D', label: 'Tier D', m: 50000, color: '#44aaff', desc: 'Psychological Disruption' },
+  { tier: 'C', label: 'Tier C', m: 500000, color: '#33dd66', desc: 'Local Devastation' },
+  { tier: 'B', label: 'Tier B', m: 5e6, color: '#ffcc00', desc: 'City-Level Destruction' },
+  { tier: 'A', label: 'Tier A', m: 5e8, color: '#ff7700', desc: 'Nation Annihilation' },
+  { tier: 'S', label: 'Tier S', m: 9.46e18, color: '#ff3355', desc: 'Extinction Level' },
+  { tier: 'S+', label: 'Tier S+', m: 9e26, color: '#ff00ff', desc: 'Universe-Shattering' },
+];
+
+const canvas = document.getElementById('sizeCanvas');
+const ctx = canvas.getContext('2d');
+
+let chartScale = 1;
+let chartOffsetX = 0;
+let isDragging = false, dragStartX = 0, dragOffsetStart = 0;
+let mouseX = -1, mouseY = -1;
+
+function logSize(m) {
+  return Math.log10(m + 1);
+}
+
+const LOG_MIN = logSize(0.5);
+const LOG_MAX = logSize(9.5e26);
+const LOG_RANGE = LOG_MAX - LOG_MIN;
+
+function setupCanvas() {
+  canvas.width = canvas.parentElement.clientWidth;
+  canvas.height = 480;
+  drawChart();
+}
+
+function worldToX(m) {
+  const t = (logSize(m) - LOG_MIN) / LOG_RANGE;
+  return (t * canvas.width * chartScale) + chartOffsetX;
+}
+
+function drawChart() {
+  const W = canvas.width, H = canvas.height;
+  ctx.clearRect(0, 0, W, H);
+
+  // Background gradient
+  const bg = ctx.createLinearGradient(0, 0, 0, H);
+  bg.addColorStop(0, '#0a0020');
+  bg.addColorStop(1, '#06000f');
+  ctx.fillStyle = bg;
+  ctx.fillRect(0, 0, W, H);
+
+  // Star dots
+  ctx.fillStyle = '#ffffff20';
+  for (let i = 0; i < 80; i++) {
+    const sx = (i * 397) % W, sy = (i * 293) % H;
+    ctx.beginPath();
+    ctx.arc(sx, sy, Math.random() < 0.1 ? 1.2 : 0.6, 0, Math.PI * 2);
+    ctx.fill();
+  }
+
+  const axisY = H - 60;
+  const barH = 28;
+  const barY = axisY - barH - 20;
+
+  // Axis line
+  ctx.strokeStyle = '#3a1060';
+  ctx.lineWidth = 1;
+  ctx.beginPath(); ctx.moveTo(0, axisY); ctx.lineTo(W, axisY); ctx.stroke();
+
+  // Reference objects
+  REFERENCES.forEach(ref => {
+    const x = worldToX(ref.m);
+    if (x < -30 || x > W + 30) return;
+
+    ctx.strokeStyle = ref.color + '66';
+    ctx.lineWidth = 1;
+    ctx.setLineDash([3, 5]);
+    ctx.beginPath(); ctx.moveTo(x, 10); ctx.lineTo(x, axisY); ctx.stroke();
+    ctx.setLineDash([]);
+
+    ctx.fillStyle = ref.color;
+    ctx.beginPath(); ctx.arc(x, axisY, 4, 0, Math.PI * 2); ctx.fill();
+
+    // Label
+    ctx.save();
+    ctx.translate(x + 4, axisY + 14);
+    ctx.rotate(Math.PI / 4);
+    ctx.font = '10px system-ui';
+    ctx.fillStyle = ref.color;
+    ctx.fillText(ref.emoji + ' ' + ref.label, 0, 0);
+    ctx.restore();
+  });
+
+  // Violet tier bars
+  VIOLET_TIERS.forEach(vt => {
+    const x = worldToX(vt.m);
+    if (x < -60 || x > W + 60) return;
+
+    // Glow
+    const grad = ctx.createRadialGradient(x, barY + barH/2, 0, x, barY + barH/2, 20);
+    grad.addColorStop(0, vt.color + '80');
+    grad.addColorStop(1, vt.color + '00');
+    ctx.fillStyle = grad;
+    ctx.fillRect(x - 20, barY - 10, 40, barH + 20);
+
+    // Main bar
+    ctx.fillStyle = vt.color;
+    ctx.fillRect(x - 8, barY, 16, barH);
+
+    // Line down to axis
+    ctx.strokeStyle = vt.color + '88';
+    ctx.lineWidth = 1.5;
+    ctx.beginPath(); ctx.moveTo(x, barY + barH); ctx.lineTo(x, axisY); ctx.stroke();
+
+    // Label above
+    ctx.font = 'bold 11px system-ui';
+    ctx.fillStyle = vt.color;
+    ctx.textAlign = 'center';
+    ctx.fillText(vt.label, x, barY - 16);
+    ctx.font = '9px system-ui';
+    ctx.fillStyle = vt.color + 'bb';
+    ctx.fillText(vt.desc, x, barY - 5);
+  });
+
+  // Violet figure silhouette at each tier
+  VIOLET_TIERS.forEach(vt => {
+    const x = worldToX(vt.m);
+    if (x < -60 || x > W + 60) return;
+    drawVioletSilhouette(x, barY - 4, vt.color);
+  });
+
+  // Scale label
+  ctx.textAlign = 'center';
+  ctx.font = '11px system-ui';
+  ctx.fillStyle = '#7a6090';
+  ctx.fillText('← Logarithmic Scale →  (Drag to pan, scroll to zoom)', W/2, H - 8);
+
+  // Hover tooltip
+  if (mouseX > 0) {
+    const allItems = [...REFERENCES, ...VIOLET_TIERS];
+    let closest = null, closestDist = Infinity;
+    allItems.forEach(item => {
+      const x = worldToX(item.m);
+      const d = Math.abs(x - mouseX);
+      if (d < closestDist) { closestDist = d; closest = item; }
+    });
+    if (closestDist < 40 && closest) {
+      const tx = worldToX(closest.m);
+      const label = closest.label || closest.tier;
+      const size = formatSize(closest.m);
+      drawTooltip(tx, axisY - 80, label + ': ' + size);
+    }
+  }
+}
+
+function drawVioletSilhouette(cx, bottom, color) {
+  ctx.save();
+  ctx.fillStyle = color;
+  ctx.globalAlpha = 0.7;
+  // Simple stylized figure: circle head + body
+  const s = 6;
+  ctx.beginPath(); ctx.arc(cx, bottom - s*3, s, 0, Math.PI*2); ctx.fill(); // head
+  ctx.fillRect(cx - s*0.5, bottom - s*3, s, s*2.5); // body stub
+  ctx.globalAlpha = 1;
+  ctx.restore();
+}
+
+function drawTooltip(x, y, text) {
+  ctx.font = '11px system-ui';
+  const tw = ctx.measureText(text).width + 16;
+  const th = 26;
+  let tx = Math.min(x - tw/2, canvas.width - tw - 4);
+  tx = Math.max(tx, 4);
+  ctx.fillStyle = '#1a003088';
+  ctx.strokeStyle = '#9b30ff88';
+  ctx.lineWidth = 1;
+  roundRect(ctx, tx, y, tw, th, 6);
+  ctx.fill(); ctx.stroke();
+  ctx.fillStyle = '#e8d5ff';
+  ctx.textAlign = 'left';
+  ctx.fillText(text, tx + 8, y + 17);
+}
+
+function roundRect(ctx, x, y, w, h, r) {
+  ctx.beginPath();
+  ctx.moveTo(x+r, y); ctx.lineTo(x+w-r, y);
+  ctx.arcTo(x+w, y, x+w, y+r, r);
+  ctx.lineTo(x+w, y+h-r); ctx.arcTo(x+w, y+h, x+w-r, y+h, r);
+  ctx.lineTo(x+r, y+h); ctx.arcTo(x, y+h, x, y+h-r, r);
+  ctx.lineTo(x, y+r); ctx.arcTo(x, y, x+r, y, r);
+  ctx.closePath();
+}
+
+function formatSize(m) {
+  if (m >= 9.46e15) return (m / 9.46e15).toExponential(1) + ' light-years';
+  if (m >= 1e9) return (m / 1e9).toFixed(0) + ' billion km';
+  if (m >= 1e6) return (m / 1e6).toFixed(0) + ' million km';
+  if (m >= 1000) return (m / 1000).toFixed(0) + ' km';
+  return m.toFixed(1) + ' m';
+}
+
+function chartZoom(factor) {
+  const cx = canvas.width / 2;
+  chartOffsetX = cx - (cx - chartOffsetX) * factor;
+  chartScale *= factor;
+  chartScale = Math.max(0.3, Math.min(chartScale, 30));
+  drawChart();
+}
+
+function chartReset() {
+  chartScale = 1; chartOffsetX = 0;
+  drawChart();
+}
+
+canvas.addEventListener('wheel', e => {
+  e.preventDefault();
+  const factor = e.deltaY < 0 ? 1.2 : 0.83;
+  const cx = e.offsetX;
+  chartOffsetX = cx - (cx - chartOffsetX) * factor;
+  chartScale *= factor;
+  chartScale = Math.max(0.3, Math.min(chartScale, 30));
+  drawChart();
+}, { passive: false });
+
+canvas.addEventListener('mousedown', e => {
+  isDragging = true;
+  dragStartX = e.clientX;
+  dragOffsetStart = chartOffsetX;
+  canvas.style.cursor = 'grabbing';
+});
+canvas.addEventListener('mousemove', e => {
+  if (isDragging) {
+    chartOffsetX = dragOffsetStart + (e.clientX - dragStartX);
+    drawChart();
+  }
+  mouseX = e.offsetX; mouseY = e.offsetY;
+  drawChart();
+});
+canvas.addEventListener('mouseup', () => { isDragging = false; canvas.style.cursor = 'grab'; });
+canvas.addEventListener('mouseleave', () => { isDragging = false; mouseX = -1; drawChart(); });
+
+// Touch support
+canvas.addEventListener('touchstart', e => {
+  if (e.touches.length === 1) {
+    isDragging = true;
+    dragStartX = e.touches[0].clientX;
+    dragOffsetStart = chartOffsetX;
+  }
+});
+canvas.addEventListener('touchmove', e => {
+  if (isDragging && e.touches.length === 1) {
+    chartOffsetX = dragOffsetStart + (e.touches[0].clientX - dragStartX);
+    drawChart();
+  }
+}, { passive: true });
+canvas.addEventListener('touchend', () => { isDragging = false; });
+
+// ══════════════════════════════════════════════════════════════
+// INIT
+// ══════════════════════════════════════════════════════════════
+renderCategories();
+renderTierList();
+renderBarCharts();
+setupCanvas();
+window.addEventListener('resize', setupCanvas);
+
+// Scroll fade-in
+const io = new IntersectionObserver(entries => {
+  entries.forEach(e => { if (e.isIntersecting) e.target.classList.add('visible'); });
+}, { threshold: 0.1 });
+document.querySelectorAll('.fade-in').forEach(el => io.observe(el));
+</script>
+</body>
+</html>
